@@ -1,33 +1,54 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#071426">
-<title>BlueKit Launcher</title>
-<style>
-:root{color-scheme:dark;font-family:Arial,Helvetica,sans-serif}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 20% 15%,#164d79 0,transparent 35%),radial-gradient(circle at 85% 85%,#203d82 0,transparent 35%),#071426;color:#eef8ff}.card{width:min(560px,100%);padding:34px;border:1px solid #76caff44;border-radius:26px;background:#0b1b30eF;box-shadow:0 25px 90px #0009;text-align:center}.logo{width:66px;height:66px;margin:0 auto 15px;border-radius:21px;display:grid;place-items:center;font-size:31px;font-weight:900;background:linear-gradient(145deg,#17caff,#2859ed);box-shadow:0 8px 30px #168fff55}h1{margin:0;font-size:32px;letter-spacing:1px}p{color:#a9c5df;line-height:1.55}.options{display:grid;gap:12px;margin-top:25px}.option{padding:17px;text-align:left;border:1px solid #6dbfff33;border-radius:16px;background:#102944}.option h2{font-size:17px;margin:0 0 7px}.option p{font-size:13px;margin:0 0 13px}.button{display:inline-flex;justify-content:center;align-items:center;width:100%;padding:13px 16px;border:0;border-radius:11px;background:linear-gradient(100deg,#168dff,#13b9d9);color:white;font-weight:800;text-decoration:none;cursor:pointer}.button:disabled{background:#29394b;color:#91a5b9;cursor:not-allowed}.url{margin-top:18px;padding:12px;border-radius:10px;background:#061322;border:1px solid #29415d;color:#9fdcff;font-size:11px;overflow-wrap:anywhere;text-align:left}.note{font-size:11px;color:#7895b2;margin-top:18px}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>BlueKit Launcher</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      padding: 24px; color: #eef6ff; font-family: Arial, sans-serif;
+      background: radial-gradient(circle at top, #193b61, #101827 58%, #080d16);
+    }
+    main {
+      width: min(100%, 520px); padding: 32px; border-radius: 24px;
+      background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.16);
+      box-shadow: 0 24px 80px rgba(0,0,0,.35); text-align: center;
+      backdrop-filter: blur(18px);
+    }
+    h1 { margin: 0 0 8px; font-size: 2.2rem; }
+    p { color: #b9cbe0; line-height: 1.5; }
+    .button {
+      display: block; width: 100%; margin: 14px 0; padding: 15px 18px;
+      border: 0; border-radius: 13px; font-weight: 700; font-size: 1rem;
+      cursor: pointer; text-decoration: none;
+    }
+    .primary { background: #58b6ff; color: #071525; }
+    .secondary { background: rgba(255,255,255,.10); color: #d9e8f7;
+      border: 1px solid rgba(255,255,255,.18); }
+    .disabled { opacity: .55; cursor: not-allowed; }
+    .url { overflow-wrap: anywhere; font-size: .8rem; color: #9db5ce; }
+    .note { font-size: .82rem; }
+  </style>
 </head>
 <body>
-<main class="card">
-  <div class="logo">B</div>
-  <h1>BlueKit Launcher</h1>
-  <p>Choose how you want to open your BlueKit deployment.</p>
-  <section class="options">
-    <div class="option">
-      <h2>Normal BlueKit</h2>
-      <p>Open BlueKit directly in a new browser tab.</p>
-      <a class="button" href="https://script.google.com/macros/s/AKfycbzLLgv-icsQTOF29D5Ok0sBMtXprLpz6AjkXoOBPyv7it4QAEi77Pslzzn0u1eW2X2q3Q/exec" target="_blank" rel="noopener noreferrer">Launch Normal BlueKit</a>
-    </div>
-    <div class="option">
-      <h2>About:Blank</h2>
-      <p>This option is shown for reference, but isn't enabled as a way to get around school or network restrictions.</p>
-      <button class="button" type="button" disabled>About:Blank launch unavailable</button>
-    </div>
-  </section>
-  <div class="url"><strong>BlueKit deployment</strong><br>https://script.google.com/macros/s/AKfycbzLLgv-icsQTOF29D5Ok0sBMtXprLpz6AjkXoOBPyv7it4QAEi77Pslzzn0u1eW2X2q3Q/exec</div>
-  <div class="note">GitHub Pages ready · No server-side code required</div>
-</main>
+  <main>
+    <h1>BlueKit</h1>
+    <p>Choose how you want to open your BlueKit portal.</p>
+
+    <a class="button primary" href="https://script.google.com/macros/s/AKfycbzLLgv-icsQTOF29D5Ok0sBMtXprLpz6AjkXoOBPyv7it4QAEi77Pslzzn0u1eW2X2q3Q/exec" target="_blank" rel="noopener">
+      Launch Normal BlueKit
+    </a>
+
+    <button class="button secondary disabled" type="button" disabled>
+      About:Blank — unavailable
+    </button>
+    <p class="note">The About:Blank launch method is not enabled. Use the normal launch button or ask your network administrator if the site is blocked.</p>
+    <p class="url">BlueKit Google Apps Script deployment<br>
+      script.google.com/macros/s/AKfycbzLLgv-icsQTOF29D5Ok0sBMtXprLpz6AjkXoOBPyv7it4QAEi77Pslzzn0u1eW2X2q3Q/exec
+    </p>
+  </main>
 </body>
 </html>
