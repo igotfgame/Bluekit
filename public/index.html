@@ -13,7 +13,7 @@
       background: radial-gradient(circle at top, #193b61, #101827 58%, #080d16);
     }
     main {
-      width: min(100%, 520px); padding: 32px; border-radius: 24px;
+      width: min(100%, 540px); padding: 32px; border-radius: 24px;
       background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.16);
       box-shadow: 0 24px 80px rgba(0,0,0,.35); text-align: center;
       backdrop-filter: blur(18px);
@@ -26,11 +26,10 @@
       cursor: pointer; text-decoration: none;
     }
     .primary { background: #58b6ff; color: #071525; }
-    .secondary { background: rgba(255,255,255,.10); color: #d9e8f7;
+    .secondary { background: rgba(255,255,255,.10); color: #e7f3ff;
       border: 1px solid rgba(255,255,255,.18); }
-    .disabled { opacity: .55; cursor: not-allowed; }
-    .url { overflow-wrap: anywhere; font-size: .8rem; color: #9db5ce; }
     .note { font-size: .82rem; }
+    .url { overflow-wrap: anywhere; font-size: .8rem; color: #9db5ce; }
   </style>
 </head>
 <body>
@@ -38,17 +37,87 @@
     <h1>BlueKit</h1>
     <p>Choose how you want to open your BlueKit portal.</p>
 
-    <a class="button primary" href="https://script.google.com/macros/s/AKfycbzLLgv-icsQTOF29D5Ok0sBMtXprLpz6AjkXoOBPyv7it4QAEi77Pslzzn0u1eW2X2q3Q/exec" target="_blank" rel="noopener">
+    <a class="button primary"
+       href="https://script.google.com/macros/s/AKfycbzLLgv-icsQTOF29D5Ok0sBMtXprLpz6AjkXoOBPyv7it4QAEi77Pslzzn0u1eW2X2q3Q/exec"
+       target="_blank" rel="noopener">
       Launch Normal BlueKit
     </a>
 
-    <button class="button secondary disabled" type="button" disabled>
-      About:Blank — unavailable
+    <button class="button secondary" type="button" id="blankLaunch">
+      Launch BlueKit in About:Blank
     </button>
-    <p class="note">The About:Blank launch method is not enabled. Use the normal launch button or ask your network administrator if the site is blocked.</p>
-    <p class="url">BlueKit Google Apps Script deployment<br>
+
+    <p class="note" id="status" aria-live="polite">
+      About:Blank opens a blank tab and attempts to show BlueKit inside it.
+      The Google Apps Script page must allow iframe embedding for this to work.
+    </p>
+    <p class="url">
+      BlueKit deployment:<br>
       script.google.com/macros/s/AKfycbzLLgv-icsQTOF29D5Ok0sBMtXprLpz6AjkXoOBPyv7it4QAEi77Pslzzn0u1eW2X2q3Q/exec
     </p>
   </main>
+
+  <script>
+    const BLUEKIT_URL =
+      "https://script.google.com/macros/s/AKfycbzLLgv-icsQTOF29D5Ok0sBMtXprLpz6AjkXoOBPyv7it4QAEi77Pslzzn0u1eW2X2q3Q/exec";
+
+    document.getElementById("blankLaunch").addEventListener("click", () => {
+      // Open directly from the click so the browser does not treat it as a popup.
+      const blankTab = window.open("about:blank", "_blank");
+
+      if (!blankTab) {
+        document.getElementById("status").textContent =
+          "The browser blocked the new tab. Allow pop-ups for this launcher and try again.";
+        return;
+      }
+
+      try {
+        blankTab.document.open();
+        blankTab.document.write(`<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>BlueKit</title>
+  <style>
+    html, body { margin:0; width:100%; height:100%; overflow:hidden;
+      background:#101827; font-family:Arial,sans-serif; }
+    #app { width:100%; height:100%; border:0; display:block; background:#101827; }
+    #fallback { display:none; color:#eaf4ff; padding:28px; text-align:center; }
+    #fallback a { color:#70c4ff; }
+  </style>
+</head>
+<body>
+  <iframe id="app" src="${BLUEKIT_URL}" allow="fullscreen; clipboard-read; clipboard-write"></iframe>
+  <div id="fallback">
+    <h2>BlueKit could not load inside this blank tab.</h2>
+    <p>The deployment may block iframe embedding. Open BlueKit directly instead.</p>
+    <p><a href="${BLUEKIT_URL}" target="_self">Open normal BlueKit</a></p>
+  </div>
+  <script>
+    // An iframe may be blocked by the destination's security policy.
+    // Browsers do not expose a reliable cross-origin check for that condition.
+    // This timer is only a fallback hint; it does not prove the page failed.
+    window.setTimeout(() => {
+      const frame = document.getElementById("app");
+      try {
+        if (!frame.contentWindow || frame.contentWindow.length === -1) {
+          frame.style.display = "none";
+          document.getElementById("fallback").style.display = "block";
+        }
+      } catch (_) {
+        // Cross-origin content is expected; leave the frame visible.
+      }
+    }, 9000);
+  <\/script>
+</body>
+</html>`);
+        blankTab.document.close();
+      } catch (error) {
+        blankTab.location.href = BLUEKIT_URL;
+      }
+    });
+  </script>
 </body>
 </html>
